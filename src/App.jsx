@@ -334,6 +334,13 @@ export default function App() {
           </nav>
           <p className="fine fine-dark">Nome, preços e demonstração são placeholders. Brasa Alta é uma loja fictícia.</p>
         </div>
+        <div className="container footer-credit">
+          <span>© 2027 · desenvolvido por</span>
+          <a href="https://marketingcore.com.br" target="_blank" rel="noreferrer">
+            <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z" fill="currentColor"/></svg>
+            Marketing Core
+          </a>
+        </div>
       </footer>
     </>
   )

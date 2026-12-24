@@ -255,3 +255,9 @@ html,body{overflow-x:clip;max-width:100%}
   .brand{font-size:18px}
   .nav .btn{padding:8px 12px;font-size:13px}
 }
+
+/* crédito Marketing Core */
+.footer-credit{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:var(--s8);padding-top:var(--s4);border-top:1px solid rgba(245,237,227,.14);font-size:13.5px;color:#a08b78}
+.footer-credit a{display:inline-flex;align-items:center;gap:6px;color:#f5ede3;font-weight:600;text-decoration:none;transition:color .25s}
+.footer-credit a svg{color:var(--gold)}
+.footer-credit a:hover{color:#fff}
