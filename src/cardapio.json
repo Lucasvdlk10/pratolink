@@ -1,0 +1,454 @@
+{
+  "restaurante": {
+    "nome": "Brasa Alta",
+    "assinatura": "Hamburgueria Artesanal",
+    "slogan": "Fogo alto, ponto certo.",
+    "ficticio": true,
+    "logo": "logo-brasa-alta.svg",
+    "hero": "imagens/hero-brasa-alta.svg",
+    "paleta": {
+      "carvao": "#14100E",
+      "carvao_quente": "#211915",
+      "laranja_brasa": "#E4572E",
+      "amarelo_queijo": "#F2B705",
+      "creme": "#FFF6E9",
+      "areia": "#C9BBA8",
+      "verde_horta": "#4C956C",
+      "vermelho_pimenta": "#C0392B"
+    },
+    "fontes": {
+      "titulos": "Archivo Black",
+      "texto": "Inter",
+      "precos_etiquetas": "IBM Plex Mono"
+    }
+  },
+  "moeda": "BRL",
+  "categorias": [
+    {
+      "id": "entradas",
+      "nome": "Entradas",
+      "descricao": "Pra abrir o apetite enquanto a brasa trabalha.",
+      "itens": [
+        {
+          "id": "onion-rings",
+          "nome": "Onion Rings da Casa",
+          "descricao": "Anéis de cebola empanados na cerveja, crocantes por fora e macios por dentro, com maionese defumada.",
+          "ingredientes": [
+            "cebola",
+            "massa de cerveja",
+            "páprica defumada",
+            "maionese da casa"
+          ],
+          "preco_brl": 24.9,
+          "imagem": "imagens/entrada-onion-rings.svg",
+          "destaque": false,
+          "vegano": false,
+          "vegetariano": true,
+          "picancia_0_3": 0,
+          "tempo_preparo_min": 10,
+          "serve_pessoas": 1
+        },
+        {
+          "id": "bolinho-costela",
+          "nome": "Bolinhos de Costela (6 un.)",
+          "descricao": "Costela desfiada cozida por 8 horas, empanada e frita, com geleia de pimenta da casa.",
+          "ingredientes": [
+            "costela bovina",
+            "farinha panko",
+            "geleia de pimenta",
+            "cheiro-verde"
+          ],
+          "preco_brl": 32.9,
+          "imagem": null,
+          "destaque": false,
+          "vegano": false,
+          "vegetariano": false,
+          "picancia_0_3": 1,
+          "tempo_preparo_min": 12,
+          "serve_pessoas": 1
+        }
+      ]
+    },
+    {
+      "id": "burgers-classicos",
+      "nome": "Burgers Clássicos",
+      "descricao": "Smash na chapa bem quente, crosta por fora e suculento por dentro.",
+      "itens": [
+        {
+          "id": "smash-classico",
+          "nome": "Smash Clássico",
+          "descricao": "Um smash de 90g, queijo prato, picles, alface americana e molho da casa no pão de batata.",
+          "ingredientes": [
+            "blend bovino 90g",
+            "queijo prato",
+            "picles",
+            "alface",
+            "molho da casa",
+            "pão de batata"
+          ],
+          "preco_brl": 29.9,
+          "imagem": null,
+          "destaque": false,
+          "vegano": false,
+          "vegetariano": false,
+          "picancia_0_3": 0,
+          "tempo_preparo_min": 12,
+          "serve_pessoas": 1
+        },
+        {
+          "id": "smash-duplo",
+          "nome": "Smash Duplo Brasa",
+          "descricao": "Dois smash de 90g com crosta, cheddar inglês derretendo, picles e maionese defumada.",
+          "ingredientes": [
+            "blend bovino 180g",
+            "cheddar inglês",
+            "picles",
+            "maionese defumada",
+            "pão de batata"
+          ],
+          "preco_brl": 39.9,
+          "imagem": "imagens/destaque-smash-duplo.svg",
+          "destaque": true,
+          "vegano": false,
+          "vegetariano": false,
+          "picancia_0_3": 0,
+          "tempo_preparo_min": 14,
+          "serve_pessoas": 1
+        },
+        {
+          "id": "cheese-salada",
+          "nome": "Cheese Salada Raiz",
+          "descricao": "Blend de 160g na brasa, queijo prato, tomate, alface, cebola roxa e maionese de ervas.",
+          "ingredientes": [
+            "blend bovino 160g",
+            "queijo prato",
+            "tomate",
+            "alface",
+            "cebola roxa",
+            "maionese de ervas",
+            "brioche"
+          ],
+          "preco_brl": 34.9,
+          "imagem": null,
+          "destaque": false,
+          "vegano": false,
+          "vegetariano": false,
+          "picancia_0_3": 0,
+          "tempo_preparo_min": 15,
+          "serve_pessoas": 1
+        }
+      ]
+    },
+    {
+      "id": "burgers-especiais",
+      "nome": "Burgers Especiais",
+      "descricao": "As criações da casa, sem medo de ser feliz.",
+      "itens": [
+        {
+          "id": "coalho-na-brasa",
+          "nome": "Coalho na Brasa",
+          "descricao": "Blend de 180g, queijo coalho grelhado, geleia de pimenta, rúcula e maionese de alho no brioche tostado.",
+          "ingredientes": [
+            "blend bovino 180g",
+            "queijo coalho",
+            "geleia de pimenta",
+            "rúcula",
+            "maionese de alho",
+            "brioche"
+          ],
+          "preco_brl": 44.9,
+          "imagem": "imagens/destaque-coalho-na-brasa.svg",
+          "destaque": true,
+          "vegano": false,
+          "vegetariano": false,
+          "picancia_0_3": 2,
+          "tempo_preparo_min": 16,
+          "serve_pessoas": 1
+        },
+        {
+          "id": "bacon-supremo",
+          "nome": "Bacon Supremo",
+          "descricao": "Blend de 180g, cheddar, bacon crocante em dobro, cebola caramelizada e barbecue defumado.",
+          "ingredientes": [
+            "blend bovino 180g",
+            "cheddar",
+            "bacon",
+            "cebola caramelizada",
+            "barbecue",
+            "brioche"
+          ],
+          "preco_brl": 46.9,
+          "imagem": null,
+          "destaque": false,
+          "vegano": false,
+          "vegetariano": false,
+          "picancia_0_3": 0,
+          "tempo_preparo_min": 16,
+          "serve_pessoas": 1
+        },
+        {
+          "id": "frango-crocante",
+          "nome": "Frango Crocante Picante",
+          "descricao": "Sobrecoxa empanada crocante, molho de pimenta fermentada, coleslaw e picles no pão de batata.",
+          "ingredientes": [
+            "frango empanado",
+            "pimenta fermentada",
+            "coleslaw",
+            "picles",
+            "pão de batata"
+          ],
+          "preco_brl": 36.9,
+          "imagem": null,
+          "destaque": false,
+          "vegano": false,
+          "vegetariano": false,
+          "picancia_0_3": 3,
+          "tempo_preparo_min": 15,
+          "serve_pessoas": 1
+        }
+      ]
+    },
+    {
+      "id": "veganos",
+      "nome": "Veganos & Vegetarianos",
+      "descricao": "Vegano de verdade, sem cara de castigo.",
+      "itens": [
+        {
+          "id": "vegano-da-horta",
+          "nome": "Vegano da Horta",
+          "descricao": "Burger de grão-de-bico e cogumelos grelhados, abacate, tomate, rúcula e maionese vegana no pão integral.",
+          "ingredientes": [
+            "grão-de-bico",
+            "cogumelos",
+            "abacate",
+            "tomate",
+            "rúcula",
+            "maionese vegana",
+            "pão integral"
+          ],
+          "preco_brl": 36.9,
+          "imagem": "imagens/destaque-vegano-da-horta.svg",
+          "destaque": true,
+          "vegano": true,
+          "vegetariano": true,
+          "picancia_0_3": 0,
+          "tempo_preparo_min": 14,
+          "serve_pessoas": 1
+        },
+        {
+          "id": "falafel-burger",
+          "nome": "Falafel Burger",
+          "descricao": "Falafel crocante, homus, tomate, alface e molho de tahine com limão no brioche vegano.",
+          "ingredientes": [
+            "falafel",
+            "homus",
+            "tomate",
+            "alface",
+            "tahine",
+            "limão",
+            "brioche vegano"
+          ],
+          "preco_brl": 33.9,
+          "imagem": null,
+          "destaque": false,
+          "vegano": true,
+          "vegetariano": true,
+          "picancia_0_3": 0,
+          "tempo_preparo_min": 13,
+          "serve_pessoas": 1
+        }
+      ]
+    },
+    {
+      "id": "acompanhamentos",
+      "nome": "Acompanhamentos",
+      "descricao": "Pra compartilhar — ou não, a gente não julga.",
+      "itens": [
+        {
+          "id": "batata-brasa",
+          "nome": "Batata Brasa",
+          "descricao": "Batata rústica com cheddar cremoso, bacon crocante e cebolinha, na frigideira de ferro.",
+          "ingredientes": [
+            "batata rústica",
+            "cheddar cremoso",
+            "bacon",
+            "cebolinha"
+          ],
+          "preco_brl": 27.9,
+          "imagem": "imagens/destaque-batata-brasa-milkshake.svg",
+          "destaque": true,
+          "vegano": false,
+          "vegetariano": false,
+          "picancia_0_3": 0,
+          "tempo_preparo_min": 10,
+          "serve_pessoas": 2
+        },
+        {
+          "id": "batata-simples",
+          "nome": "Batata Frita da Casa",
+          "descricao": "Batata frita sequinha com sal de páprica e maionese da casa.",
+          "ingredientes": [
+            "batata",
+            "sal de páprica",
+            "maionese da casa"
+          ],
+          "preco_brl": 19.9,
+          "imagem": null,
+          "destaque": false,
+          "vegano": true,
+          "vegetariano": true,
+          "picancia_0_3": 0,
+          "tempo_preparo_min": 8,
+          "serve_pessoas": 1
+        }
+      ]
+    },
+    {
+      "id": "bebidas",
+      "nome": "Bebidas",
+      "descricao": "Gelada do jeito que tem que ser.",
+      "itens": [
+        {
+          "id": "milkshake-chocolate",
+          "nome": "Milkshake de Chocolate",
+          "descricao": "Sorvete de chocolate batido com leite e calda quente, chantilly por cima. 400ml.",
+          "ingredientes": [
+            "sorvete de chocolate",
+            "leite",
+            "calda de chocolate",
+            "chantilly"
+          ],
+          "preco_brl": 24.9,
+          "imagem": null,
+          "destaque": false,
+          "vegano": false,
+          "vegetariano": true,
+          "picancia_0_3": 0,
+          "tempo_preparo_min": 6,
+          "serve_pessoas": 1
+        },
+        {
+          "id": "limonada-capim",
+          "nome": "Limonada com Capim-Santo",
+          "descricao": "Limão espremido na hora, capim-santo e água com gás. 400ml.",
+          "ingredientes": [
+            "limão",
+            "capim-santo",
+            "água com gás"
+          ],
+          "preco_brl": 14.9,
+          "imagem": null,
+          "destaque": false,
+          "vegano": true,
+          "vegetariano": true,
+          "picancia_0_3": 0,
+          "tempo_preparo_min": 5,
+          "serve_pessoas": 1
+        },
+        {
+          "id": "refri-lata",
+          "nome": "Refrigerante Lata",
+          "descricao": "Coca-Cola, Guaraná ou Sprite, 350ml, bem gelado.",
+          "ingredientes": [
+            "refrigerante 350ml"
+          ],
+          "preco_brl": 8.9,
+          "imagem": null,
+          "destaque": false,
+          "vegano": true,
+          "vegetariano": true,
+          "picancia_0_3": 0,
+          "tempo_preparo_min": 2,
+          "serve_pessoas": 1
+        }
+      ]
+    },
+    {
+      "id": "sobremesas",
+      "nome": "Sobremesas",
+      "descricao": "Porque ninguém sai daqui sem o doce.",
+      "itens": [
+        {
+          "id": "brownie-sorvete",
+          "nome": "Brownie Quente com Sorvete",
+          "descricao": "Brownie de chocolate meio amargo quentinho, sorvete de baunilha e calda de chocolate.",
+          "ingredientes": [
+            "brownie",
+            "sorvete de baunilha",
+            "calda de chocolate"
+          ],
+          "preco_brl": 26.9,
+          "imagem": "imagens/sobremesa-brownie.svg",
+          "destaque": true,
+          "vegano": false,
+          "vegetariano": true,
+          "picancia_0_3": 0,
+          "tempo_preparo_min": 8,
+          "serve_pessoas": 1
+        },
+        {
+          "id": "pudim-leite",
+          "nome": "Pudim de Leite da Vó",
+          "descricao": "Pudim cremoso de leite condensado com calda de caramelo, receita de família.",
+          "ingredientes": [
+            "leite condensado",
+            "leite",
+            "ovos",
+            "caramelo"
+          ],
+          "preco_brl": 18.9,
+          "imagem": null,
+          "destaque": false,
+          "vegano": false,
+          "vegetariano": true,
+          "picancia_0_3": 0,
+          "tempo_preparo_min": 5,
+          "serve_pessoas": 1
+        }
+      ]
+    },
+    {
+      "id": "combos",
+      "nome": "Combos",
+      "descricao": "O pacote completo, sem pensar muito.",
+      "itens": [
+        {
+          "id": "combo-brasa",
+          "nome": "Combo Brasa",
+          "descricao": "Smash Duplo Brasa + Batata Frita da Casa + refrigerante lata.",
+          "ingredientes": [
+            "smash duplo",
+            "batata frita",
+            "refrigerante lata"
+          ],
+          "preco_brl": 54.9,
+          "imagem": null,
+          "destaque": true,
+          "vegano": false,
+          "vegetariano": false,
+          "picancia_0_3": 0,
+          "tempo_preparo_min": 16,
+          "serve_pessoas": 1
+        },
+        {
+          "id": "combo-casal",
+          "nome": "Combo Casal na Brasa",
+          "descricao": "2 burgers clássicos à escolha + Batata Brasa pra compartilhar + 2 limonadas.",
+          "ingredientes": [
+            "2 burgers clássicos",
+            "batata brasa",
+            "2 limonadas"
+          ],
+          "preco_brl": 99.9,
+          "imagem": null,
+          "destaque": false,
+          "vegano": false,
+          "vegetariano": false,
+          "picancia_0_3": 0,
+          "tempo_preparo_min": 18,
+          "serve_pessoas": 2
+        }
+      ]
+    }
+  ]
+}
