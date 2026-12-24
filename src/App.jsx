@@ -172,16 +172,31 @@ function Precos() {
 function Cadastro() {
   const [loja, setLoja] = useState('')
   const [enviado, setEnviado] = useState(false)
+  const [erro, setErro] = useState(false)
+  async function enviar(e) {
+    e.preventDefault(); setErro(false)
+    const f = new FormData(e.target)
+    const payload = { form_name: 'pratolink-cadastro', source: 'html', form_token: CONFIG.formToken,
+      fields: { nome: f.get('nome'), name: f.get('nome'), empresa: f.get('loja'), company: f.get('loja'),
+        telefone: f.get('whatsapp'), phone: f.get('whatsapp'), email: f.get('email'), consent: true },
+      page_url: location.href, tracking: {} }
+    try {
+      const r = await fetch(CONFIG.leadEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
+      const j = await r.json().catch(() => ({}))
+      if (r.ok && j.success) setEnviado(true); else setErro(true)
+    } catch { setErro(true) }
+  }
   return (
-    <form className="form" onSubmit={(e) => { e.preventDefault(); setEnviado(true) }}>
-      <label>Nome da loja<input required value={loja} onChange={(e) => setLoja(e.target.value)} placeholder="Ex.: Brasa Alta" autoComplete="organization" /></label>
-      <label>Seu nome<input required placeholder="Como podemos te chamar?" autoComplete="name" /></label>
-      <label>WhatsApp<input required type="tel" placeholder="(31) 90000-0000" autoComplete="tel" /></label>
-      <label>E-mail<input required type="email" placeholder="voce@sualoja.com.br" autoComplete="email" /></label>
+    <form className="form" onSubmit={enviar}>
+      <label>Nome da loja<input name="loja" required value={loja} onChange={(e) => setLoja(e.target.value)} placeholder="Ex.: Brasa Alta" autoComplete="organization" /></label>
+      <label>Seu nome<input name="nome" required placeholder="Como podemos te chamar?" autoComplete="name" /></label>
+      <label>WhatsApp<input name="whatsapp" required type="tel" placeholder="(31) 90000-0000" autoComplete="tel" /></label>
+      <label>E-mail<input name="email" required type="email" placeholder="voce@sualoja.com.br" autoComplete="email" /></label>
       <p className="slug-preview">Seu link nasce assim: <strong>{CONFIG.dominioLoja}/{slugify(loja)}</strong></p>
       <button className="btn btn-red btn-lg" type="submit">Criar meu cardápio</button>
-      {enviado && <p className="form-ok" role="status">Cadastro de demonstração recebido. Na versão real, seu cardápio em <strong>{CONFIG.dominioLoja}/{slugify(loja)}</strong> estaria no ar em minutos.</p>}
-      <p className="fine">Demonstração sem backend. Seus dados não saem desta página.</p>
+      {enviado && <p className="form-ok" role="status">Cadastro recebido! Seu cardápio em <strong>{CONFIG.dominioLoja}/{slugify(loja)}</strong> está a caminho — falamos com você no WhatsApp.</p>}
+      {erro && <p className="form-ok" role="alert">Não foi possível enviar agora. Tente novamente em instantes.</p>}
+      <p className="fine">Ao enviar, seus dados são registrados para contato comercial.</p>
     </form>
   )
 }

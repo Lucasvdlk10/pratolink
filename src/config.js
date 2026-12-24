@@ -2,6 +2,8 @@
 export const CONFIG = {
   marca: 'PratoLink', // PLACEHOLDER
   dominioLoja: 'pratolink.com.br', // PLACEHOLDER
+  leadEndpoint: 'https://leadshub.marketingcore.com.br/api/leads/ingest',
+  formToken: '405d4f86eaff7a757ebfb9eba978cf66b88bd4c6', // token público anti-abuso do LeadsHub
   whatsapp: 'https://wa.me/5500000000000', // PLACEHOLDER
   descontoAnual: 0.20, // PLACEHOLDER editável: 20% no anual
   taxaMarketplace: 0.23, // estimativa p/ calculadora (placeholder editável)
