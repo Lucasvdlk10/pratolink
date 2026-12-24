@@ -213,3 +213,45 @@ code{font-family:"IBM Plex Mono",monospace;font-size:.92em}
 .dish-c{width:150px;height:150px;right:5%;top:-60px}
 @media (max-width:1024px){.dish-a{width:130px;height:130px;right:16px}.dish-b{display:none}.dish-c{width:104px;height:104px}}
 @media (max-width:640px){.dish-a{width:96px;height:96px;bottom:-40px}.dish-c{display:none}}
+
+/* Correção mobile/header — respiro lateral real, sem vazamento */
+html,body{overflow-x:clip;max-width:100%}
+.container{width:100%}
+.nav-in{justify-content:space-between;gap:20px}
+.brand{flex:0 1 auto;min-width:0;white-space:nowrap}
+.nav .btn{flex:0 0 auto;width:auto;margin-left:auto;padding:9px 18px;font-size:14.5px;line-height:1.2;white-space:nowrap}
+.btn{max-width:100%;text-align:center}
+.hero-grid,.split,.calc,.plans,.footer-in{min-width:0}
+.hero-copy,.section-head,.demo,.plan,.form{min-width:0}
+@media (max-width:768px){
+  .container{padding-left:24px;padding-right:24px}
+  .nav-in{height:64px;gap:14px}
+  .brand{font-size:19px;gap:8px}
+  .brand svg{width:24px;height:24px;flex:0 0 auto}
+  .nav .btn{padding:8px 14px;font-size:13.5px}
+  h1{font-size:clamp(36px,10.5vw,44px)}
+  h2{font-size:clamp(29px,8vw,36px)}
+  .lead{font-size:17.5px}
+  .hero{padding:48px 0 88px}
+  .hero-ctas{gap:12px}
+  .hero-ctas .btn{flex:1 1 100%;padding:14px 20px;font-size:16px}
+  .section{padding:72px 0}
+  .section-head{margin-bottom:40px}
+  .proof-grid>div{padding:32px 20px}
+  .phone-wrap{padding-left:4px;padding-right:4px}
+  .qr-chip{left:4px;right:4px;padding:12px 14px}
+  .demo{padding:24px 18px;border-radius:22px}
+  .demo-tabs button{padding:8px 14px;font-size:14px}
+  .plan{padding:36px 24px}
+  .form{padding:28px 22px}
+  .toggle{max-width:100%}
+  .toggle button{padding:9px 16px}
+  .calc-row{flex-wrap:wrap}
+  .footer{padding:64px 0 48px}
+  .dish-a{right:24px}
+}
+@media (max-width:380px){
+  .container{padding-left:20px;padding-right:20px}
+  .brand{font-size:18px}
+  .nav .btn{padding:8px 12px;font-size:13px}
+}
