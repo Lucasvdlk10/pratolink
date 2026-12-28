@@ -136,7 +136,7 @@ function Calculadora() {
         <div className="calc-row"><span>Assinatura {CONFIG.marca} Profissional</span><strong>− {preco(assinatura)}<small>/mês</small></strong></div>
         <div className="calc-bar"><i style={{ width: `${Math.max(2, (assinatura / comissao) * 100)}%` }} className="bar-pos" /></div>
         <p className="calc-save">Diferença estimada: <strong>{preco(economia)} por mês</strong> — {preco(economia * 12)} por ano que ficam na sua loja.</p>
-        <p className="fine fine-dark">Estimativa ilustrativa. A taxa real varia por contrato e plano do marketplace; ajuste em <code>src/config.js</code>.</p>
+        <p className="fine fine-dark">Estimativa ilustrativa. A taxa real varia por contrato e plano do marketplace.</p>
       </div>
     </div>
   )
@@ -159,12 +159,12 @@ function Precos() {
               <h3>{p.nome}</h3>
               <p className="plan-price">{preco(v)}<small>/mês{anual ? ' no plano anual' : ''}</small></p>
               <ul>{p.itens.map((i) => <li key={i}>{i}</li>)}</ul>
-              <a className={p.destaque ? 'btn btn-red' : 'btn btn-ghost'} href="#cadastro">Começar com o {p.nome}</a>
+              <a className={p.destaque ? 'btn btn-red' : 'btn btn-ghost'} href="#cadastro">Escolher o {p.nome} e criar conta</a>
             </article>
           )
         })}
       </div>
-      <p className="fine center">Preços de referência editáveis em <code>src/config.js</code>. Sem comissão por pedido em nenhum plano.</p>
+      <p className="fine center">Assinatura mensal fixa, sem comissão por pedido. Você escolhe o plano e configura tudo sozinho.</p>
     </>
   )
 }
@@ -194,9 +194,9 @@ function Cadastro() {
       <label>E-mail<input name="email" required type="email" placeholder="voce@sualoja.com.br" autoComplete="email" /></label>
       <p className="slug-preview">Seu link nasce assim: <strong>{CONFIG.dominioLoja}/{slugify(loja)}</strong></p>
       <button className="btn btn-red btn-lg" type="submit">Criar meu cardápio</button>
-      {enviado && <p className="form-ok" role="status">Cadastro recebido! Seu cardápio em <strong>{CONFIG.dominioLoja}/{slugify(loja)}</strong> está a caminho — falamos com você no WhatsApp.</p>}
+      {enviado && <p className="form-ok" role="status">Cadastro recebido! Guarde seu e-mail de acesso: é com ele que você entra, assina, monta o cardápio em <strong>{CONFIG.dominioLoja}/{slugify(loja)}</strong>, gera o QR e configura tudo sozinho, sem contato humano.</p>}
       {erro && <p className="form-ok" role="alert">Não foi possível enviar agora. Tente novamente em instantes.</p>}
-      <p className="fine">Ao enviar, seus dados são registrados para contato comercial.</p>
+      <p className="fine">Fluxo self-service, sem contato humano. Seus dados são usados para criar e proteger sua conta.</p>
     </form>
   )
 }
@@ -206,6 +206,8 @@ const FAQ = [
   ['O cliente precisa baixar aplicativo?', 'Não. Ele escaneia o QR ou toca no link, faz um cadastro rápido e pede pelo navegador. O cadastro é seu: nome, telefone e histórico ficam na sua base.'],
   ['Quanto tempo leva para colocar no ar?', 'O cadastro leva minutos e gera o link da loja na hora. Você monta o cardápio com fotos e preços, imprime o QR e já pode divulgar.'],
   ['Como recebo os pedidos e o pagamento?', 'Os pedidos chegam no painel da loja e no WhatsApp. Nos planos com Pix, o pagamento cai direto na sua conta.'],
+  ['Preciso falar com alguém para começar?', 'Não. O PratoLink é self-service: você cria a conta, escolhe e assina o plano, monta o cardápio, gera o QR Code e configura tudo sozinho pelo painel.'],
+  ['Como funciona a assinatura?', 'Você escolhe o plano no cadastro e paga pelo checkout do Mercado Pago quando ele estiver liberado. Enquanto o checkout está em implantação, este formulário não cobra nenhum valor.'],
   ['E se eu tiver mais de uma loja?', 'O plano Premium reúne até três unidades num painel só, cada uma com seu link e cardápio.'],
 ]
 
@@ -241,7 +243,7 @@ export default function App() {
                 <a className="btn btn-red btn-lg" href="#cadastro">Criar meu cardápio</a>
                 <a className="btn btn-ghost btn-lg" href="#demo">Ver a demonstração</a>
               </div>
-              <p className="hero-note">Registro em minutos · sem aplicativo para o cliente · cancele quando quiser</p>
+              <p className="hero-note">100% self-service: você cria a conta, assina, monta o cardápio e configura tudo sozinho · sem contato humano · sem aplicativo para o cliente</p>
             </div>
             <div className="reveal"><Phone /></div>
           </div>
@@ -260,14 +262,14 @@ export default function App() {
           <div className="container split">
             <div className="split-head reveal">
               <p className="eyebrow">Como funciona</p>
-              <h2>Três passos entre o QR na mesa e o pedido na cozinha.</h2>
-              <p className="lead-sm">Sem depender de algoritmo, sem dividir cada venda. Você divulga o seu link; o cliente volta para a sua loja.</p>
+              <h2>Você faz tudo sozinho: conta, assinatura, cardápio e QR.</h2>
+              <p className="lead-sm">Sem depender de algoritmo, sem dividir cada venda e sem esperar atendimento. O fluxo é autoexplicativo do cadastro à configuração.</p>
             </div>
             <ol className="steps">
               {[
-                ['01', 'Você cria o cardápio', 'Cadastre a loja, monte o cardápio com fotos e preços e receba o link próprio e o QR Code para mesa, balcão e redes sociais.'],
-                ['02', 'O cliente se cadastra e pede', 'Ele escaneia, faz um cadastro rápido antes da compra e finaliza pelo navegador — sem baixar nada, sem criar conta em marketplace.'],
-                ['03', 'O pedido e o cliente são seus', 'Pedido no seu painel e no WhatsApp, pagamento direto na sua conta e um cadastro que você pode chamar de volta quando quiser.'],
+                ['01', 'Você cria sua conta e assina', 'Escolha o plano, crie sua conta e faça a assinatura pelo checkout. Ninguém precisa te ligar ou aprovar seu cadastro.'],
+                ['02', 'Você monta e configura o cardápio', 'Adicione categorias, itens, fotos e preços, gere seu link e QR Code e ajuste tudo no painel, no seu ritmo.'],
+                ['03', 'Seu cliente pede e a base é sua', 'Ele escaneia o QR, se cadastra e pede pelo navegador. Pedido no seu painel e no WhatsApp, sem comissão e sem intermediário.'],
               ].map(([n, t, d]) => (
                 <li className="reveal" key={n}><span className="step-n">{n}</span><div><h3>{t}</h3><p>{d}</p></div></li>
               ))}
@@ -327,7 +329,7 @@ export default function App() {
             <div className="split-head reveal">
               <p className="eyebrow">Comece agora</p>
               <h2>Seu cardápio no ar <em>hoje</em>.</h2>
-              <p className="lead-sm">Preencha e veja o link da sua loja nascer. Sem compromisso: você só assina quando o cardápio estiver pronto para vender.</p>
+              <p className="lead-sm">Crie sua conta, escolha o plano e monte seu cardápio sozinho. O checkout de assinatura via Mercado Pago está em implantação: nesta etapa nenhum valor é cobrado neste formulário.</p>
               <img data-parallax="26" className="cadastro-img" src="/img/destaque-smash-duplo.webp" alt="Burger artesanal em destaque" loading="lazy" />
             </div>
             <div className="reveal"><Cadastro /></div>
@@ -347,7 +349,7 @@ export default function App() {
             <a href="#precos">Preços</a>
             <a href="#cadastro">Criar meu cardápio</a>
           </nav>
-          <p className="fine fine-dark">Nome, preços e demonstração são placeholders. Brasa Alta é uma loja fictícia.</p>
+          <p className="fine fine-dark">Brasa Alta é uma loja fictícia de demonstração.</p>
         </div>
         <div className="container footer-credit">
           <span>© 2027 · desenvolvido por</span>
