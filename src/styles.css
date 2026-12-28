@@ -161,6 +161,15 @@ code{font-family:"IBM Plex Mono",monospace;font-size:.92em}
 .slug-preview{background:var(--tint);border-radius:12px;padding:14px 16px;font-size:15px;margin-bottom:var(--s4)}
 .slug-preview strong{color:var(--red)}
 .form .btn{width:100%}
+.form-typeform{min-height:300px;display:flex;flex-direction:column;justify-content:center}
+.form-typeform .tf-pergunta{font-size:clamp(22px,3vw,30px);font-weight:700;line-height:1.2;animation:tf-in .35s ease both}
+.form-typeform .tf-pergunta input{margin-top:18px;padding:16px 18px;font-size:18px}
+@keyframes tf-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.form-typeform .tf-pergunta{animation:none}}
+.tf-acoes{display:flex;gap:12px;align-items:stretch}
+.tf-acoes .tf-avancar{flex:1}
+.tf-acoes .tf-voltar{width:auto}
+.form-erro-inline{margin:0 0 var(--s3);background:#fdecea;border:1px solid #f0b8b0;color:#8c1d12;border-radius:12px;padding:12px 16px;font-size:15px}
 .form-ok{margin-top:var(--s3);background:#eef6f0;border:1px solid #bcd8c6;color:#245c3a;border-radius:12px;padding:14px 16px;font-size:15px}
 
 /* rodapé */

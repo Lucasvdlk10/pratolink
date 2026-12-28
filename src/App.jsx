@@ -169,33 +169,95 @@ function Precos() {
   )
 }
 
+const PERGUNTAS_CADASTRO = [
+  { id: 'nome', label: 'Qual é o seu nome?', placeholder: 'Como podemos te chamar?', autoComplete: 'name', tipo: 'text',
+    validar: (v) => v.trim().length >= 2 || 'Escreva seu nome para continuar.' },
+  { id: 'whatsapp', label: 'Qual é o seu WhatsApp?', placeholder: '(31) 90000-0000', autoComplete: 'tel', tipo: 'tel', inputMode: 'tel',
+    validar: (v) => { const d = v.replace(/\D/g, ''); return (d.length >= 10 && d.length <= 13) || 'Confira o número com DDD, ex.: (31) 90000-0000.' } },
+  { id: 'email', label: 'Qual é o seu e-mail?', placeholder: 'voce@sualoja.com.br', autoComplete: 'email', tipo: 'email', inputMode: 'email',
+    validar: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) || 'Confira o e-mail, ex.: voce@sualoja.com.br.' },
+  { id: 'loja', label: 'Qual é o nome da sua loja?', placeholder: 'Ex.: Brasa Alta', autoComplete: 'organization', tipo: 'text',
+    validar: (v) => v.trim().length >= 2 || 'Escreva o nome da loja para continuar.' },
+]
+
 function Cadastro() {
-  const [loja, setLoja] = useState('')
+  const [etapa, setEtapa] = useState(0)
+  const [valores, setValores] = useState({ nome: '', whatsapp: '', email: '', loja: '' })
   const [enviado, setEnviado] = useState(false)
-  const [erro, setErro] = useState(false)
-  async function enviar(e) {
-    e.preventDefault(); setErro(false)
-    const f = new FormData(e.target)
-    const payload = { form_name: 'pratolink-cadastro', source: 'html', form_token: CONFIG.formToken,
-      fields: { nome: f.get('nome'), name: f.get('nome'), empresa: f.get('loja'), company: f.get('loja'),
-        telefone: f.get('whatsapp'), phone: f.get('whatsapp'), email: f.get('email'), consent: true },
-      page_url: location.href, tracking: {} }
-    try {
-      const r = await fetch(CONFIG.leadEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
-      const j = await r.json().catch(() => ({}))
-      if (r.ok && j.success) setEnviado(true); else setErro(true)
-    } catch { setErro(true) }
+  const [enviando, setEnviando] = useState(false)
+  const [erro, setErro] = useState('')
+  const sessaoRef = useRef(null)
+  const inicioRef = useRef(Date.now())
+  const inputRef = useRef(null)
+  if (!sessaoRef.current) {
+    sessaoRef.current = (globalThis.crypto?.randomUUID?.() || `pl-${Date.now()}-${Math.random().toString(36).slice(2, 12)}`)
   }
+  const pergunta = PERGUNTAS_CADASTRO[etapa]
+  const ultima = etapa === PERGUNTAS_CADASTRO.length - 1
+
+  useEffect(() => { if (!enviado) inputRef.current?.focus({ preventScroll: true }) }, [etapa, enviado])
+
+  async function enviarParcial(dados, completo) {
+    const payload = { form_name: 'pratolink-cadastro', source: 'html', form_token: CONFIG.formToken,
+      fields: { nome: dados.nome.trim(), name: dados.nome.trim(),
+        telefone: dados.whatsapp.trim(), phone: dados.whatsapp.trim(), whatsapp: dados.whatsapp.trim(),
+        email: dados.email.trim(), empresa: dados.loja.trim(), company: dados.loja.trim(), loja: dados.loja.trim(),
+        lead_session_id: sessaoRef.current, etapa: pergunta.id,
+        status_formulario: completo ? 'completo' : 'parcial', parcial: completo ? 'nao' : 'sim', consent: true },
+      page_url: location.href,
+      tracking: Object.fromEntries(['utm_source','utm_medium','utm_campaign','utm_term','utm_content','gclid','fbclid']
+        .map((k) => [k, new URLSearchParams(location.search).get(k) || ''])),
+      wrdab_website: '', wrdab_elapsed_ms: String(Math.max(1000, Date.now() - inicioRef.current)) }
+    const r = await fetch(CONFIG.leadEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload), keepalive: true })
+    const j = await r.json().catch(() => ({}))
+    if (!r.ok || !j.success) throw new Error(j.message || 'envio')
+    return j
+  }
+
+  async function avancar(e) {
+    e.preventDefault()
+    if (enviando || enviado) return
+    const valor = valores[pergunta.id]
+    const valido = pergunta.validar(valor)
+    if (valido !== true) { setErro(valido); inputRef.current?.focus(); return }
+    setErro(''); setEnviando(true)
+    try {
+      // Cada Avançar grava o parcial (mesmo lead_session_id): se abandonar
+      // aqui, nome/telefone/e-mail já coletados ficam recuperáveis no LeadsHub.
+      await enviarParcial(valores, ultima)
+      if (ultima) setEnviado(true)
+      else setEtapa(etapa + 1)
+    } catch {
+      // Não trava o fluxo num soluço de rede: o próximo Avançar reenvia tudo
+      // acumulado na mesma sessão. Só a etapa final exige confirmação.
+      if (ultima) setErro('Não foi possível enviar agora. Confira a conexão e tente novamente — suas respostas continuam aqui.')
+      else setEtapa(etapa + 1)
+    } finally { setEnviando(false) }
+  }
+
+  if (enviado) return (
+    <div className="form form-typeform">
+      <p className="form-ok" role="status">Cadastro recebido! Guarde seu e-mail de acesso: é com ele que você entra, assina, monta o cardápio em <strong>{CONFIG.dominioLoja}/{slugify(valores.loja)}</strong>, gera o QR e configura tudo sozinho, sem contato humano.</p>
+      <p className="fine">Fluxo self-service, sem contato humano. Seus dados são usados para criar e proteger sua conta.</p>
+    </div>
+  )
+
   return (
-    <form className="form" onSubmit={enviar}>
-      <label>Nome da loja<input name="loja" required value={loja} onChange={(e) => setLoja(e.target.value)} placeholder="Ex.: Brasa Alta" autoComplete="organization" /></label>
-      <label>Seu nome<input name="nome" required placeholder="Como podemos te chamar?" autoComplete="name" /></label>
-      <label>WhatsApp<input name="whatsapp" required type="tel" placeholder="(31) 90000-0000" autoComplete="tel" /></label>
-      <label>E-mail<input name="email" required type="email" placeholder="voce@sualoja.com.br" autoComplete="email" /></label>
-      <p className="slug-preview">Seu link nasce assim: <strong>{CONFIG.dominioLoja}/{slugify(loja)}</strong></p>
-      <button className="btn btn-red btn-lg" type="submit">Criar meu cardápio</button>
-      {enviado && <p className="form-ok" role="status">Cadastro recebido! Guarde seu e-mail de acesso: é com ele que você entra, assina, monta o cardápio em <strong>{CONFIG.dominioLoja}/{slugify(loja)}</strong>, gera o QR e configura tudo sozinho, sem contato humano.</p>}
-      {erro && <p className="form-ok" role="alert">Não foi possível enviar agora. Tente novamente em instantes.</p>}
+    <form className="form form-typeform" onSubmit={avancar} noValidate>
+      <label key={pergunta.id} className="tf-pergunta">{pergunta.label}
+        <input ref={inputRef} name={pergunta.id} type={pergunta.tipo} inputMode={pergunta.inputMode}
+          value={valores[pergunta.id]} placeholder={pergunta.placeholder} autoComplete={pergunta.autoComplete}
+          aria-invalid={erro ? 'true' : undefined}
+          onChange={(e) => { setValores({ ...valores, [pergunta.id]: e.target.value }); setErro('') }} />
+      </label>
+      {pergunta.id === 'loja' && <p className="slug-preview">Seu link nasce assim: <strong>{CONFIG.dominioLoja}/{slugify(valores.loja)}</strong></p>}
+      {erro && <p className="form-erro-inline" role="alert">{erro}</p>}
+      <div className="tf-acoes">
+        {etapa > 0 && <button className="btn btn-ghost tf-voltar" type="button" disabled={enviando} onClick={() => { setErro(''); setEtapa(etapa - 1) }}>Voltar</button>}
+        <button className="btn btn-red btn-lg tf-avancar" type="submit" disabled={enviando}>
+          {enviando ? 'Enviando…' : ultima ? 'Criar meu cardápio' : 'Avançar'}
+        </button>
+      </div>
       <p className="fine">Fluxo self-service, sem contato humano. Seus dados são usados para criar e proteger sua conta.</p>
     </form>
   )
