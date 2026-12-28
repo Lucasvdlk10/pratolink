@@ -143,7 +143,7 @@ function CriarLoja({ user, erro, onCriada }) {
       <p className="slug-preview">Seu cardápio: <strong>pratolink.marketingcore.com.br/r/{slug || 'sua-loja'}</strong></p>
       {(erroLocal || erro) && <p className="form-erro" role="alert">{erroLocal || erro}</p>}
       <button className="btn btn-red btn-lg" type="submit">Criar loja e montar cardápio</button>
-      <p className="fine">Os primeiros 14 dias são de teste, sem cobrança.</p>
+      <p className="fine">Você tem 7 dias grátis para testar, sem cobrança nesse período.</p>
     </form>
   )
 }
@@ -187,7 +187,7 @@ function Assinatura({ restaurant, subscription, onErro, onAviso, recarregar }) {
     <section className="app-card">
       <h2 className="app-h2">Assinatura</h2>
       {emTrial && !ativa && (
-        <p className="lead-sm">Você está no período de teste, até{' '}
+        <p className="lead-sm">Você está no teste grátis de 7 dias, até{' '}
           <strong>{trialAte.toLocaleDateString('pt-BR')}</strong>. Assine para o cardápio
           continuar no ar depois disso.</p>
       )}

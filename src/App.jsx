@@ -164,7 +164,7 @@ function Precos() {
           )
         })}
       </div>
-      <p className="fine center">Assinatura mensal fixa, sem comissão por pedido. Você escolhe o plano e configura tudo sozinho.</p>
+      <p className="fine center">7 dias grátis para testar. Depois, assinatura mensal fixa, sem comissão por pedido. Você escolhe o plano e configura tudo sozinho.</p>
     </>
   )
 }
@@ -207,7 +207,9 @@ const FAQ = [
   ['Quanto tempo leva para colocar no ar?', 'O cadastro leva minutos e gera o link da loja na hora. Você monta o cardápio com fotos e preços, imprime o QR e já pode divulgar.'],
   ['Como recebo os pedidos e o pagamento?', 'Os pedidos chegam no painel da loja e no WhatsApp. Nos planos com Pix, o pagamento cai direto na sua conta.'],
   ['Preciso falar com alguém para começar?', 'Não. O PratoLink é self-service: você cria a conta, escolhe e assina o plano, monta o cardápio, gera o QR Code e configura tudo sozinho pelo painel.'],
-  ['Como funciona a assinatura?', 'Você escolhe o plano no cadastro e paga pelo checkout do Mercado Pago quando ele estiver liberado. Enquanto o checkout está em implantação, este formulário não cobra nenhum valor.'],
+  ['Como funciona o teste grátis?', 'Você cria a conta e usa o PratoLink por 7 dias sem cobrança. Nesse período, monta o cardápio, gera o QR Code e configura tudo sozinho pelo painel.'],
+  ['Como funciona a assinatura?', 'Depois dos 7 dias grátis, você escolhe o plano e paga pelo checkout do Mercado Pago quando ele estiver liberado. Enquanto o checkout está em implantação, este formulário não cobra nenhum valor.'],
+  ['Tem suporte, central de ajuda ou robô de atendimento?', 'Não. O PratoLink é 100% self-service e o fluxo foi feito para você criar a conta, configurar a loja e usar o painel sozinho, sem contato humano.'],
   ['E se eu tiver mais de uma loja?', 'O plano Premium reúne até três unidades num painel só, cada uma com seu link e cardápio.'],
 ]
 
@@ -244,7 +246,7 @@ export default function App() {
                 <a className="btn btn-red btn-lg" href="#cadastro">Criar meu cardápio</a>
                 <a className="btn btn-ghost btn-lg" href="#demo">Ver a demonstração</a>
               </div>
-              <p className="hero-note">100% self-service: você cria a conta, assina, monta o cardápio e configura tudo sozinho · sem contato humano · sem aplicativo para o cliente</p>
+              <p className="hero-note">7 dias grátis · 100% self-service: você cria a conta, monta o cardápio e configura tudo sozinho · sem contato humano · sem aplicativo para o cliente</p>
             </div>
             <div className="reveal"><Phone /></div>
           </div>
@@ -263,12 +265,12 @@ export default function App() {
           <div className="container split">
             <div className="split-head reveal">
               <p className="eyebrow">Como funciona</p>
-              <h2>Você faz tudo sozinho: conta, assinatura, cardápio e QR.</h2>
+              <h2>Você faz tudo sozinho: conta, teste grátis, cardápio e QR.</h2>
               <p className="lead-sm">Sem depender de algoritmo, sem dividir cada venda e sem esperar atendimento. O fluxo é autoexplicativo do cadastro à configuração.</p>
             </div>
             <ol className="steps">
               {[
-                ['01', 'Você cria sua conta e assina', 'Escolha o plano, crie sua conta e faça a assinatura pelo checkout. Ninguém precisa te ligar ou aprovar seu cadastro.'],
+                ['01', 'Você cria sua conta e testa por 7 dias', 'Crie sua conta e comece o teste grátis de 7 dias. Ninguém precisa te ligar, aprovar seu cadastro ou configurar a loja por você.'],
                 ['02', 'Você monta e configura o cardápio', 'Adicione categorias, itens, fotos e preços, gere seu link e QR Code e ajuste tudo no painel, no seu ritmo.'],
                 ['03', 'Seu cliente pede e a base é sua', 'Ele escaneia o QR, se cadastra e pede pelo navegador. Pedido no seu painel e no WhatsApp, sem comissão e sem intermediário.'],
               ].map(([n, t, d]) => (
@@ -330,7 +332,7 @@ export default function App() {
             <div className="split-head reveal">
               <p className="eyebrow">Comece agora</p>
               <h2>Seu cardápio no ar <em>hoje</em>.</h2>
-              <p className="lead-sm">Crie sua conta, escolha o plano e monte seu cardápio sozinho. O checkout de assinatura via Mercado Pago está em implantação: nesta etapa nenhum valor é cobrado neste formulário.</p>
+              <p className="lead-sm">Crie sua conta, teste grátis por 7 dias e monte seu cardápio sozinho. O checkout de assinatura via Mercado Pago está em implantação: nesta etapa nenhum valor é cobrado neste formulário.</p>
               <img data-parallax="26" className="cadastro-img" src="/img/destaque-smash-duplo.webp" alt="Burger artesanal em destaque" loading="lazy" />
             </div>
             <div className="reveal"><Cadastro /></div>

@@ -4,6 +4,8 @@ Nome placeholder: **PratoLink** (verificar INPI/domínio antes de usar).
 
 Site: https://pratolink.marketingcore.com.br (React + Vite, landing pré-renderizada).
 
+Modelo: **7 dias grátis** para testar; produto 100% self-service, sem central de ajuda, robô ou suporte prometido.
+
 - **Backend (Supabase + Mercado Pago): código pronto, ainda não conectado** —
   passo a passo completo em [`BACKEND.md`](BACKEND.md). Sem as variáveis
   `VITE_SUPABASE_URL`/`VITE_SUPABASE_ANON_KEY` no build, as rotas de conta

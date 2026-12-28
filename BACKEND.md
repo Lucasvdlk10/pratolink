@@ -20,7 +20,7 @@ webhook. Ninguém foi cobrado.
 | Rotas `/entrar` `/criar-conta` `/recuperar-senha` `/painel` `/r/:slug` | `src/Root.jsx`, `src/app/` |
 
 Regras embutidas: planos Essencial R$ 49,90 / Profissional R$ 89,90 /
-Premium R$ 149,90 mensais; trial de 14 dias por restaurante; cardápio público
+Premium R$ 149,90 mensais; teste grátis de 7 dias por restaurante; cardápio público
 só com restaurante ativo + trial vigente ou assinatura `authorized` (cancelada
 vale até o fim do período pago); dono só mexe no que é dele (RLS em tudo);
 `subscriptions`/`payments` só escrevem via service_role (Edge Functions);

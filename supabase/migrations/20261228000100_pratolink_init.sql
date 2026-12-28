@@ -1,7 +1,7 @@
 -- PratoLink — schema inicial (aplicar UMA vez, num projeto Supabase novo e vazio).
 -- Região recomendada do projeto: sa-east-1 (São Paulo).
 -- Planos: essencial R$ 49,90 · profissional R$ 89,90 · premium R$ 149,90 (mensal).
--- Trial: 14 dias a partir da criação do restaurante (trial_ends_at).
+-- Trial: 7 dias a partir da criação do restaurante (trial_ends_at).
 -- Cardápio público (/r/:slug) só aparece se: restaurante is_active E
 -- (trial vigente OU assinatura 'authorized' com período vigente).
 
@@ -65,7 +65,7 @@ create table public.restaurants (
   logo_url text,
   cover_url text,
   is_active boolean not null default true,
-  trial_ends_at timestamptz not null default (now() + interval '14 days'),
+  trial_ends_at timestamptz not null default (now() + interval '7 days'),
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
