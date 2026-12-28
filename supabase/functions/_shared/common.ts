@@ -58,5 +58,5 @@ export async function mpFetch(path: string, init: RequestInit = {}): Promise<Res
 
 /** URL pública do site (back_url do checkout). Configurável por secret/env. */
 export function siteUrl(): string {
-  return (Deno.env.get('SITE_URL') ?? 'https://pratolink.coreapp.workers.dev').replace(/\/$/, '')
+  return (Deno.env.get('SITE_URL') ?? 'https://pratolink.marketingcore.com.br').replace(/\/$/, '')
 }

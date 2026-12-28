@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://pratolink.coreapp.workers.dev/sitemap.xml
+Sitemap: https://pratolink.marketingcore.com.br/sitemap.xml

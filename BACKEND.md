@@ -44,13 +44,13 @@ bucket `menu-images` público para leitura, escrita só do dono na pasta
      `https://<ref>.supabase.co/functions/v1/mp-webhook`
 4. **Colar os secrets** no Supabase: Dashboard → Edge Functions → Secrets:
    `MP_ACCESS_TOKEN`, `MP_WEBHOOK_SECRET` e (opcional) `SITE_URL`
-   = `https://pratolink.coreapp.workers.dev`.
+   = `https://pratolink.marketingcore.com.br`.
    (`SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY` já vêm
    injetadas nas funções.)
 5. **Auth**: Dashboard → Authentication → URL Configuration: Site URL
-   `https://pratolink.coreapp.workers.dev` e Redirect URLs
-   `https://pratolink.coreapp.workers.dev/painel` e
-   `https://pratolink.coreapp.workers.dev/recuperar-senha`.
+   `https://pratolink.marketingcore.com.br` e Redirect URLs
+   `https://pratolink.marketingcore.com.br/painel` e
+   `https://pratolink.marketingcore.com.br/recuperar-senha`.
    Conferir se "Confirm email" fica ligado (recomendado) — o fluxo já trata os
    dois casos.
 6. Avisar o agente que conectou. O resto é com ele (abaixo).
