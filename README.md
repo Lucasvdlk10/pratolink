@@ -1,6 +1,16 @@
-# Homepage de vendas — cardápio online por QR Code
+# PratoLink — cardápio online por QR Code (landing + conta/painel)
 
 Nome placeholder: **PratoLink** (verificar INPI/domínio antes de usar).
+
+Site: https://pratolink.coreapp.workers.dev (React + Vite, landing pré-renderizada).
+
+- **Backend (Supabase + Mercado Pago): código pronto, ainda não conectado** —
+  passo a passo completo em [`BACKEND.md`](BACKEND.md). Sem as variáveis
+  `VITE_SUPABASE_URL`/`VITE_SUPABASE_ANON_KEY` no build, as rotas de conta
+  mostram "em implantação" e a landing funciona normalmente.
+- Rotas: `/` landing · `/entrar` · `/criar-conta` · `/recuperar-senha` ·
+  `/painel` (cardápio, QR, assinatura) · `/r/:slug` cardápio público.
+- Build: `npm install && npm run build`.
 
 - `pesquisa-concorrentes.md` — concorrentes nacionais e Vale do Aço, preços públicos com fonte, lacuna.
 - `identidade.md` + `logo-pratolink.svg/.png` — identidade completa.

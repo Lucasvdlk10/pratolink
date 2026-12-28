@@ -1,0 +1,13 @@
+# Configuração das Edge Functions do PratoLink.
+# mp-webhook é chamado pelo Mercado Pago (sem JWT do Supabase): verify_jwt desligado,
+# a autenticação é a assinatura x-signature validada dentro da função.
+# As outras exigem o JWT do usuário logado (padrão).
+
+[functions.mp-create-subscription]
+verify_jwt = true
+
+[functions.mp-cancel-subscription]
+verify_jwt = true
+
+[functions.mp-webhook]
+verify_jwt = false

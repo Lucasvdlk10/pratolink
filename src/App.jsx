@@ -159,7 +159,7 @@ function Precos() {
               <h3>{p.nome}</h3>
               <p className="plan-price">{preco(v)}<small>/mês{anual ? ' no plano anual' : ''}</small></p>
               <ul>{p.itens.map((i) => <li key={i}>{i}</li>)}</ul>
-              <a className={p.destaque ? 'btn btn-red' : 'btn btn-ghost'} href="#cadastro">Escolher o {p.nome} e criar conta</a>
+              <a className={p.destaque ? 'btn btn-red' : 'btn btn-ghost'} href={`/criar-conta?plano=${p.nome.toLowerCase()}`}>Escolher o {p.nome} e criar conta</a>
             </article>
           )
         })}
@@ -227,6 +227,7 @@ export default function App() {
             <a href="#demo">Demonstração</a>
             <a href="#precos">Preços</a>
             <a href="#faq">Perguntas</a>
+            <a href="/entrar">Entrar</a>
           </nav>
           <a className="btn btn-red btn-sm" href="#cadastro">Criar meu cardápio</a>
         </div>
@@ -348,6 +349,8 @@ export default function App() {
             <a href="#demo">Demonstração</a>
             <a href="#precos">Preços</a>
             <a href="#cadastro">Criar meu cardápio</a>
+            <a href="/entrar">Entrar</a>
+            <a href="/painel">Painel da loja</a>
           </nav>
           <p className="fine fine-dark">Brasa Alta é uma loja fictícia de demonstração.</p>
         </div>

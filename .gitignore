@@ -1,5 +1,11 @@
 node_modules/
 dist/
+dist-ssr/
 .wrangler/
 public/img/*.webp
 preview-*.png
+.env
+.env.*
+!.env.example
+supabase/.temp/
+!.env.production
