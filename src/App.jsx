@@ -355,11 +355,21 @@ export default function App() {
           <p className="fine fine-dark">Brasa Alta é uma loja fictícia de demonstração.</p>
         </div>
         <div className="container footer-credit">
-          <span>© 2027 · desenvolvido por</span>
-          <a href="https://marketingcore.com.br" target="_blank" rel="noreferrer">
-            <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z" fill="currentColor"/></svg>
-            Marketing Core
+          <a className="mc-brand" href="https://marketingcore.com.br/" aria-label="Marketing Core — site oficial">
+            <img src="/marketing-core-mark.svg" alt="Logo da Marketing Core" width="40" height="40" loading="lazy" />
+            <span className="mc-word"><small>MARKETING</small><b>CORE<i>.</i></b></span>
           </a>
+          <div className="mc-credit-text">
+            <span>© 2027 Marketing Core</span>
+            <span className="mc-sep" aria-hidden="true">·</span>
+            <span>Site desenvolvido por <a href="https://marketingcore.com.br/">Marketing Core</a></span>
+          </div>
+          <nav className="mc-links" aria-label="Links oficiais da Marketing Core">
+            <a href="https://marketingcore.com.br/">Marketing Core</a>
+            <a href="https://crm.marketingcore.com.br/">CRM</a>
+            <a href="https://leadshub.marketingcore.com.br/">LeadsHub</a>
+            <a href="https://marketingcore.com.br/contato">Contato</a>
+          </nav>
         </div>
       </footer>
     </>
