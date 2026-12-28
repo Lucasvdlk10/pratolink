@@ -152,7 +152,7 @@ function Precos() {
       </div>
       <div className="plans">
         {CONFIG.planos.map((p) => {
-          const v = anual ? p.precoMes * (1 - CONFIG.descontoAnual) : p.precoMes
+          const v = anual ? (p.precoAnualMes ?? p.precoMes * (1 - CONFIG.descontoAnual)) : p.precoMes
           return (
             <article className={`plan${p.destaque ? ' featured' : ''}`} key={p.nome}>
               {p.destaque && <p className="plan-badge">Mais escolhido</p>}
@@ -164,7 +164,7 @@ function Precos() {
           )
         })}
       </div>
-      <p className="fine center">7 dias grátis para testar. Depois, assinatura mensal fixa, sem comissão por pedido. Você escolhe o plano e configura tudo sozinho.</p>
+      <p className="fine center">15 dias grátis sem cartão, tudo liberado. Depois, Essencial por R$ 29,90 no primeiro mês e R$ 49,90/mês (ou 12x de R$ 39,90 no anual), sem comissão por pedido. Cancele em 2 cliques no painel.</p>
     </>
   )
 }
@@ -269,8 +269,8 @@ const FAQ = [
   ['Quanto tempo leva para colocar no ar?', 'O cadastro leva minutos e gera o link da loja na hora. Você monta o cardápio com fotos e preços, imprime o QR e já pode divulgar.'],
   ['Como recebo os pedidos e o pagamento?', 'Os pedidos chegam no painel da loja e no WhatsApp. Nos planos com Pix, o pagamento cai direto na sua conta.'],
   ['Preciso falar com alguém para começar?', 'Não. O PratoLink é self-service: você cria a conta, escolhe e assina o plano, monta o cardápio, gera o QR Code e configura tudo sozinho pelo painel.'],
-  ['Como funciona o teste grátis?', 'Você cria a conta e usa o PratoLink por 7 dias sem cobrança. Nesse período, monta o cardápio, gera o QR Code e configura tudo sozinho pelo painel.'],
-  ['Como funciona a assinatura?', 'Depois dos 7 dias grátis, você escolhe o plano e paga pelo checkout do Mercado Pago quando ele estiver liberado. Enquanto o checkout está em implantação, este formulário não cobra nenhum valor.'],
+  ['Como funciona o teste grátis?', 'Você cria a conta e usa o PratoLink por 15 dias grátis, sem cartão e com tudo liberado. Nesse período, monta o cardápio, gera o QR Code e configura tudo sozinho pelo painel.'],
+  ['Como funciona a assinatura?', 'Depois dos 15 dias grátis, você assina pelo checkout do Mercado Pago: Essencial R$ 29,90 no primeiro mês e R$ 49,90/mês depois, ou 12x de R$ 39,90 no plano anual. Sem comissão por pedido e cancelamento em 2 cliques no painel.'],
   ['Tem suporte, central de ajuda ou robô de atendimento?', 'Não. O PratoLink é 100% self-service e o fluxo foi feito para você criar a conta, configurar a loja e usar o painel sozinho, sem contato humano.'],
   ['E se eu tiver mais de uma loja?', 'O plano Premium reúne até três unidades num painel só, cada uma com seu link e cardápio.'],
 ]
@@ -308,7 +308,7 @@ export default function App() {
                 <a className="btn btn-red btn-lg" href="#cadastro">Criar meu cardápio</a>
                 <a className="btn btn-ghost btn-lg" href="#demo">Ver a demonstração</a>
               </div>
-              <p className="hero-note">7 dias grátis · 100% self-service: você cria a conta, monta o cardápio e configura tudo sozinho · sem contato humano · sem aplicativo para o cliente</p>
+              <p className="hero-note">15 dias grátis sem cartão · 100% self-service: você cria a conta, monta o cardápio e configura tudo sozinho · sem contato humano · sem aplicativo para o cliente</p>
             </div>
             <div className="reveal"><Phone /></div>
           </div>
@@ -332,7 +332,7 @@ export default function App() {
             </div>
             <ol className="steps">
               {[
-                ['01', 'Você cria sua conta e testa por 7 dias', 'Crie sua conta e comece o teste grátis de 7 dias. Ninguém precisa te ligar, aprovar seu cadastro ou configurar a loja por você.'],
+                ['01', 'Você cria sua conta e testa por 15 dias', 'Crie sua conta e comece o teste grátis de 15 dias, sem cartão. Ninguém precisa te ligar, aprovar seu cadastro ou configurar a loja por você.'],
                 ['02', 'Você monta e configura o cardápio', 'Adicione categorias, itens, fotos e preços, gere seu link e QR Code e ajuste tudo no painel, no seu ritmo.'],
                 ['03', 'Seu cliente pede e a base é sua', 'Ele escaneia o QR, se cadastra e pede pelo navegador. Pedido no seu painel e no WhatsApp, sem comissão e sem intermediário.'],
               ].map(([n, t, d]) => (
@@ -394,7 +394,7 @@ export default function App() {
             <div className="split-head reveal">
               <p className="eyebrow">Comece agora</p>
               <h2>Seu cardápio no ar <em>hoje</em>.</h2>
-              <p className="lead-sm">Crie sua conta, teste grátis por 7 dias e monte seu cardápio sozinho. O checkout de assinatura via Mercado Pago está em implantação: nesta etapa nenhum valor é cobrado neste formulário.</p>
+              <p className="lead-sm">Crie sua conta, teste grátis por 15 dias sem cartão e monte seu cardápio sozinho. Depois, Essencial por R$ 29,90 no primeiro mês e R$ 49,90/mês, pelo checkout do Mercado Pago.</p>
               <img data-parallax="26" className="cadastro-img" src="/img/destaque-smash-duplo.webp" alt="Burger artesanal em destaque" loading="lazy" />
             </div>
             <div className="reveal"><Cadastro /></div>

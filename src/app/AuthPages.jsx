@@ -93,7 +93,7 @@ function CriarContaInner() {
         <h1 className="app-h1">Criar conta</h1>
         <p className="lead-sm" style={{ marginBottom: 20 }}>
           Você cria a conta, monta o cardápio e assina quando quiser — tudo sozinho,
-          sem contato humano. Você tem 7 dias grátis para testar, sem cobrança nesse período.
+          sem contato humano. Você tem 15 dias grátis sem cartão, tudo liberado, sem cobrança nesse período.
         </p>
         <label>Nome da loja
           <input name="loja" required value={loja} autoComplete="organization" placeholder="Ex.: Brasa Alta"

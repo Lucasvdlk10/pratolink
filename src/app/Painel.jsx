@@ -143,13 +143,14 @@ function CriarLoja({ user, erro, onCriada }) {
       <p className="slug-preview">Seu cardápio: <strong>pratolink.marketingcore.com.br/r/{slug || 'sua-loja'}</strong></p>
       {(erroLocal || erro) && <p className="form-erro" role="alert">{erroLocal || erro}</p>}
       <button className="btn btn-red btn-lg" type="submit">Criar loja e montar cardápio</button>
-      <p className="fine">Você tem 7 dias grátis para testar, sem cobrança nesse período.</p>
+      <p className="fine">Você tem 15 dias grátis sem cartão, tudo liberado, sem cobrança nesse período.</p>
     </form>
   )
 }
 
 function Assinatura({ restaurant, subscription, onErro, onAviso, recarregar }) {
-  const [plano, setPlano] = useState('profissional')
+  const [plano, setPlano] = useState('essencial')
+  const [ciclo, setCiclo] = useState('mensal')
   const [ocupado, setOcupado] = useState(false)
   const [confirmandoCancelamento, setConfirmandoCancelamento] = useState(false)
   const trialAte = new Date(restaurant.trial_ends_at)
@@ -159,7 +160,7 @@ function Assinatura({ restaurant, subscription, onErro, onAviso, recarregar }) {
   async function assinar() {
     setOcupado(true); onErro('')
     const { data, error } = await supabase.functions.invoke('mp-create-subscription', {
-      body: { restaurant_id: restaurant.id, plan: plano },
+      body: { restaurant_id: restaurant.id, plan: plano, billing_cycle: ciclo },
     })
     setOcupado(false)
     if (error || !data?.init_point) {
@@ -187,7 +188,7 @@ function Assinatura({ restaurant, subscription, onErro, onAviso, recarregar }) {
     <section className="app-card">
       <h2 className="app-h2">Assinatura</h2>
       {emTrial && !ativa && (
-        <p className="lead-sm">Você está no teste grátis de 7 dias, até{' '}
+        <p className="lead-sm">Você está no teste grátis de 15 dias sem cartão, até{' '}
           <strong>{trialAte.toLocaleDateString('pt-BR')}</strong>. Assine para o cardápio
           continuar no ar depois disso.</p>
       )}
@@ -209,18 +210,22 @@ function Assinatura({ restaurant, subscription, onErro, onAviso, recarregar }) {
 
       {!ativa && (
         <div className="assinatura-planos">
+          <div className="ciclo-toggle" role="group" aria-label="Ciclo de cobrança">
+            <button type="button" className={ciclo === 'mensal' ? 'on' : ''} onClick={() => setCiclo('mensal')}>Mensal</button>
+            <button type="button" className={ciclo === 'anual' ? 'on' : ''} onClick={() => setCiclo('anual')}>Anual 12x (Essencial R$ 39,90/mês)</button>
+          </div>
           {PLANS.map((p) => (
             <label key={p.id} className={`plano-opcao${plano === p.id ? ' on' : ''}`}>
               <input type="radio" name="plano" value={p.id} checked={plano === p.id}
                 onChange={() => setPlano(p.id)} />
               <strong>{p.nome}</strong>
-              <span>{p.precoMes.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}/mês</span>
+              <span>{(ciclo === 'anual' ? (p.precoAnualMes ?? p.precoMes) : (p.id === 'essencial' ? 29.90 : p.precoMes)).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}/mês{ciclo === 'mensal' && p.id === 'essencial' ? ' no 1º mês, depois R$ 49,90/mês' : ciclo === 'anual' ? ' em 12x' : ''}</span>
             </label>
           ))}
           <button className="btn btn-red" onClick={assinar} disabled={ocupado}>
             {ocupado ? 'Abrindo checkout…' : 'Assinar pelo Mercado Pago'}
           </button>
-          <p className="fine">O pagamento é feito no checkout do Mercado Pago. Nenhum dado de cartão passa pelo PratoLink.</p>
+          <p className="fine">O pagamento é feito no checkout do Mercado Pago. Nenhum dado de cartão passa pelo PratoLink. Sem comissão por pedido; cancele em 2 cliques aqui no painel.</p>
         </div>
       )}
 
