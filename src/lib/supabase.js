@@ -26,4 +26,4 @@ export const slugify = (s) =>
 export const brl = (cents) =>
   ((cents ?? 0) / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
 
-export const publicMenuUrl = (slug) => `${window.location.origin}/r/${slug}`
+export const publicMenuUrl = (slug) => `https://pratolink.marketingcore.com.br/r/${slug}`
