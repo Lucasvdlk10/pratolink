@@ -57,7 +57,7 @@ function Phone() {
     <div className="phone-wrap">
       <div className="arch" data-parallax="46" aria-hidden="true" />
       <div className="phone" ref={ref} onMouseMove={onMove} onMouseLeave={() => { ref.current.style.transform = '' }}>
-        <img className="phone-hero" src="/img/hero-brasa-alta.svg" alt="Burger artesanal da Brasa Alta, loja de demonstração" />
+        <img className="phone-hero" src="/img/hero-brasa-alta.webp" alt="Burger artesanal da Brasa Alta, loja de demonstração" />
         <div className="phone-body">
           <p className="phone-store">Brasa Alta</p>
           <p className="phone-sub">Hamburgueria artesanal · aberto até 23h</p>
@@ -245,7 +245,7 @@ export default function App() {
             </div>
             <div className="reveal"><Phone /></div>
           </div>
-          <img className="float-dish dish-a" data-parallax="-72" src="/img/destaque-coalho-na-brasa.svg" alt="" aria-hidden="true" />
+          <img className="float-dish dish-a" data-parallax="-72" src="/img/destaque-coalho-na-brasa.webp" alt="" aria-hidden="true" />
         </section>
 
         <section className="proof">
@@ -276,7 +276,7 @@ export default function App() {
         </section>
 
         <section className="section section-tint has-float" id="demo">
-          <img className="float-dish dish-c" data-parallax="-60" src="/img/entrada-onion-rings.svg" alt="" aria-hidden="true" />
+          <img className="float-dish dish-c" data-parallax="-60" src="/img/entrada-onion-rings.webp" alt="" aria-hidden="true" />
           <div className="container">
             <div className="section-head reveal">
               <p className="eyebrow">Demonstração</p>
@@ -328,7 +328,7 @@ export default function App() {
               <p className="eyebrow">Comece agora</p>
               <h2>Seu cardápio no ar <em>hoje</em>.</h2>
               <p className="lead-sm">Preencha e veja o link da sua loja nascer. Sem compromisso: você só assina quando o cardápio estiver pronto para vender.</p>
-              <img data-parallax="26" className="cadastro-img" src="/img/destaque-smash-duplo.svg" alt="Burger artesanal em destaque" loading="lazy" />
+              <img data-parallax="26" className="cadastro-img" src="/img/destaque-smash-duplo.webp" alt="Burger artesanal em destaque" loading="lazy" />
             </div>
             <div className="reveal"><Cadastro /></div>
           </div>
