@@ -103,7 +103,7 @@ function CriarContaInner() {
           <input name="slug" required value={slug} placeholder="brasa-alta"
             onChange={(e) => { setSlugManual(true); setSlug(slugify(e.target.value)) }} />
         </label>
-        <p className="slug-preview">Seu cardápio vai morar em: <strong>{window.location.host}/r/{slug || 'sua-loja'}</strong></p>
+        <p className="slug-preview">Seu cardápio vai morar em: <strong>pratolink.marketingcore.com.br/r/{slug || 'sua-loja'}</strong></p>
         <label>Seu nome<input name="nome" required autoComplete="name" placeholder="Como podemos te chamar?" /></label>
         <label>E-mail<input name="email" type="email" required autoComplete="email" placeholder="voce@sualoja.com.br" /></label>
         <label>Senha<input name="senha" type="password" required minLength={6} autoComplete="new-password" placeholder="Mínimo de 6 caracteres" /></label>

@@ -2,7 +2,7 @@
 
 Nome placeholder: **PratoLink** (verificar INPI/domínio antes de usar).
 
-Site: https://pratolink.coreapp.workers.dev (React + Vite, landing pré-renderizada).
+Site: https://pratolink.marketingcore.com.br (React + Vite, landing pré-renderizada).
 
 - **Backend (Supabase + Mercado Pago): código pronto, ainda não conectado** —
   passo a passo completo em [`BACKEND.md`](BACKEND.md). Sem as variáveis

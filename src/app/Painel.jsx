@@ -101,7 +101,7 @@ function PainelInner() {
           <h1 className="app-h1">{restaurant.name}</h1>
           <p className="lead-sm">
             Cardápio público: <a href={`/r/${restaurant.slug}`} target="_blank" rel="noreferrer">
-              {window.location.host}/r/{restaurant.slug}</a>
+              pratolink.marketingcore.com.br/r/{restaurant.slug}</a>
           </p>
         </div>
         <button className="btn btn-ghost btn-sm" onClick={async () => {
@@ -140,7 +140,7 @@ function CriarLoja({ user, erro, onCriada }) {
       <label>Nome da loja<input required value={nome} placeholder="Ex.: Brasa Alta"
         onChange={(e) => { setNome(e.target.value); setSlug(slugify(e.target.value)) }} /></label>
       <label>Link da loja<input required value={slug} onChange={(e) => setSlug(slugify(e.target.value))} /></label>
-      <p className="slug-preview">Seu cardápio: <strong>{window.location.host}/r/{slug || 'sua-loja'}</strong></p>
+      <p className="slug-preview">Seu cardápio: <strong>pratolink.marketingcore.com.br/r/{slug || 'sua-loja'}</strong></p>
       {(erroLocal || erro) && <p className="form-erro" role="alert">{erroLocal || erro}</p>}
       <button className="btn btn-red btn-lg" type="submit">Criar loja e montar cardápio</button>
       <p className="fine">Os primeiros 14 dias são de teste, sem cobrança.</p>
